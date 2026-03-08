@@ -1,0 +1,15 @@
+{
+  "name": "код_пример_1_5",
+  "layer": 1,
+  "tags": [
+    "sample",
+    "diff",
+    "fixture"
+  ],
+  "reviewers": [
+    "Marta",
+    "Noah",
+    "Yuki"
+  ],
+  "ready": true
+}
