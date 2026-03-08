@@ -1,0 +1,9 @@
+Próximos Passos 2 4
+
+Folder depth: 2
+Owner: Sample Data Team
+Status: Ready for review
+
+- Capture believable fixtures
+- Include mixed languages in file names
+- Keep content realistic enough for diff tools

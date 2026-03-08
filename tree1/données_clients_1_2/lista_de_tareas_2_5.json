@@ -1,0 +1,15 @@
+{
+  "name": "lista_de_tareas_2_5",
+  "layer": 2,
+  "tags": [
+    "sample",
+    "diff",
+    "fixture"
+  ],
+  "reviewers": [
+    "Marta",
+    "Noah",
+    "Yuki"
+  ],
+  "ready": true
+}
