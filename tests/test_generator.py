@@ -1,3 +1,4 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -31,9 +32,26 @@ class GeneratorTests(unittest.TestCase):
             self.assertTrue({".cpp", ".js", ".html", ".txt", ".json", ".md", ".png"}.issubset(suffixes))
             self.assertTrue(any(any(ord(char) > 127 for char in path.name) for path in files))
 
-            png_files = [path for path in files if path.suffix == ".png"]
-            self.assertTrue(png_files)
-            self.assertEqual(png_files[0].read_bytes()[:8], b"\x89PNG\r\n\x1a\n")
+            cpp_file = next(path for path in files if path.suffix == ".cpp")
+            self.assertIn("#include <iostream>", cpp_file.read_text(encoding="utf-8"))
+
+            js_file = next(path for path in files if path.suffix == ".js")
+            self.assertIn("export function summarizeTasks()", js_file.read_text(encoding="utf-8"))
+
+            html_file = next(path for path in files if path.suffix == ".html")
+            self.assertIn("<!DOCTYPE html>", html_file.read_text(encoding="utf-8"))
+
+            txt_file = next(path for path in files if path.suffix == ".txt")
+            self.assertIn("Status: Ready for review", txt_file.read_text(encoding="utf-8"))
+
+            json_file = next(path for path in files if path.suffix == ".json")
+            self.assertTrue(json.loads(json_file.read_text(encoding="utf-8"))["ready"])
+
+            md_file = next(path for path in files if path.suffix == ".md")
+            self.assertIn("## Checklist", md_file.read_text(encoding="utf-8"))
+
+            png_file = next(path for path in files if path.suffix == ".png")
+            self.assertEqual(png_file.read_bytes()[:8], b"\x89PNG\r\n\x1a\n")
 
 
 if __name__ == "__main__":
